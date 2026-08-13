@@ -87,7 +87,7 @@ body{
 
     overflow:hidden;
 
-    background-image:url("hero.png");
+    background-image:url("hero2.png");
     background-size:cover;
     background-position:center;
     background-repeat:no-repeat;
@@ -271,9 +271,10 @@ body{
             rgba(248,244,236,.45),
             rgba(248,244,236,.45)
         ),
-        url("hero.png");
+        url("t.png");
 
-    backdrop-filter:blur(15px);
+    background-size: cover;
+    background-position: center;
 
     border:1px solid rgba(255,255,255,.8);
 
@@ -446,107 +447,86 @@ body{
 GALERÍA
 ======================================================*/
 
-
-.galeria{
-
-    padding:120px 20px;
-
+.galeria {
+    padding: 120px 20px;
+    position: relative;
+    z-index: 1;
 }
 
 
-.titulo-seccion{
-
-    max-width:700px;
-
-    margin:auto;
-
-    text-align:center;
-
-    margin-bottom:60px;
-
+.titulo-seccion {
+    max-width: 700px;
+    margin: 0 auto 60px;
+    text-align: center;
 }
 
 
-.titulo-seccion span{
-
-    color:var(--vino);
-
-    text-transform:uppercase;
-
-    letter-spacing:5px;
-
-    font-size:13px;
-
-    font-weight:600;
-
+.titulo-seccion span {
+    color: var(--titulo);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 
-.titulo-seccion h2{
-
+.titulo-seccion h2 {
     margin-top:15px;
-
-    font-family:"Cormorant Garamond",serif;
-
+    font-family:"Cormorant Garamond", serif;
     font-size:55px;
-
     color:var(--titulo);
-
+    text-shadow:0 2px 10px rgba(11,19,43,.9);
+    
 }
 
 
-.titulo-seccion p{
-
+.titulo-seccion p {
     margin-top:20px;
-
-    color:var(--gris);
-
+    color:var(--blanco-estelar);
+    opacity:.8;
 }
 
 
 
-/* GRID */
+/*======================================================
+CARRUSEL GALERÍA
+======================================================*/
 
-.galeria-grid{
 
+.miGaleria{
 
+    width:100%;
     max-width:1100px;
-
     margin:auto;
 
-    display:grid;
-
-    grid-template-columns:repeat(3,1fr);
-
-    gap:25px;
-
+    padding-bottom:70px;
 
 }
 
 
+.swiper-wrapper{
 
-.foto{
+    align-items:center;
+
+}
 
 
-    height:350px;
+.swiper-slide{
 
-    overflow:hidden;
+    height:520px;
 
     border-radius:30px;
 
-    background:white;
+    overflow:hidden;
 
-    box-shadow:var(--shadow);
+    background:#0b132b;
 
-    position:relative;
-
+    transition:.4s ease;
 
 }
 
 
-
-.foto img{
-
+.swiper-slide img{
 
     width:100%;
 
@@ -554,126 +534,135 @@ GALERÍA
 
     object-fit:cover;
 
-    transition:.6s;
+    display:block;
 
+}
+
+
+/* efecto suave foto central */
+
+.swiper-slide-active{
+
+    transform:scale(1.02);
 
 }
 
 
 
-.foto:hover img{
+/* puntos */
 
+.swiper-pagination-bullet{
 
-    transform:scale(1.12);
+    background:#FFD166;
 
-
-}
-
-
-
-/* fotos destacadas */
-
-.foto.grande{
-
-
-    height:450px;
-
+    opacity:.7;
 
 }
 
 
+.swiper-pagination-bullet-active{
 
-/* efecto brillo */
+    width:28px;
 
-.foto::after{
-
-
-    content:"";
-
-    position:absolute;
-
-    inset:0;
-
-    background:linear-gradient(
-
-        135deg,
-
-        rgba(255,255,255,.35),
-
-        transparent
-
-    );
-
-
-    opacity:0;
-
-    transition:.4s;
-
-
-}
-
-
-
-.foto:hover::after{
-
+    border-radius:10px;
 
     opacity:1;
 
-
 }
 
 
 
-/* RESPONSIVE */
+/*======================================================
+TABLET
+======================================================*/
 
 
 @media(max-width:900px){
 
+    .miGaleria{
 
-.galeria-grid{
+        max-width:95%;
+
+    }
 
 
-    grid-template-columns:repeat(2,1fr);
+    .swiper-slide{
 
+        height:420px;
+
+    }
 
 }
 
 
-}
+
+/*======================================================
+CELULAR
+======================================================*/
 
 
 @media(max-width:600px){
 
 
-.titulo-seccion h2{
+    .titulo-seccion h2{
+
+        font-size:40px;
+
+    }
 
 
-    font-size:40px;
+    .miGaleria{
+
+        max-width:100%;
+
+        padding-bottom:50px;
+
+    }
+
+
+    .swiper-slide{
+
+        height:330px;
+
+        border-radius:20px;
+
+    }
+
+
+    .swiper-slide-active{
+
+        transform:scale(1);
+
+    }
 
 
 }
 
 
-.galeria-grid{
+
+/*======================================================
+PANTALLAS GRANDES
+======================================================*/
 
 
-    grid-template-columns:1fr;
+@media(min-width:1400px){
 
+
+    .miGaleria{
+
+        max-width:1200px;
+
+    }
+
+
+    .swiper-slide{
+
+        height:560px;
+
+    }
 
 }
 
-
-.foto,
-.foto.grande{
-
-
-    height:380px;
-
-
-}
-
-
-}
 
 /*======================================================
 LUGARES
@@ -706,7 +695,16 @@ LUGARES
 
 .lugar-card{
 
-    background:rgba(255,255,255,.65);
+   
+    background:
+        linear-gradient(
+            rgba(248,244,236,.45),
+            rgba(248,244,236,.45)
+        ),
+        url("LU.png");
+        
+        
+
 
     backdrop-filter:blur(18px);
 
@@ -1246,7 +1244,7 @@ CODIGO DE VESTIMENTA
             rgba(248,244,236,.45),
             rgba(248,244,236,.45)
         ),
-        url("hero.png");
+        url("AN.png");
 
 
     background-size:cover;
@@ -1373,6 +1371,7 @@ CODIGO DE VESTIMENTA
 
     box-shadow:
     0 10px 30px rgba(109,26,54,.12);
+     text-shadow:0 2px 10px rgba(11,19,43,.9);
 
 
 }
@@ -1694,7 +1693,7 @@ MESA DE REGALOS
             rgba(248,244,236,.45),
             rgba(248,244,236,.45)
         ),
-        url("hero.png");
+        url("AN.png");
 
     backdrop-filter:blur(20px);
 
@@ -1777,6 +1776,8 @@ MESA DE REGALOS
     box-shadow:
         0 10px 30px rgba(109,26,54,.12);
 
+         text-shadow:0 2px 10px rgba(11,19,43,.9);
+
 }
 
 
@@ -1793,7 +1794,7 @@ MESA DE REGALOS
 
     color:var(--gris);
 
-    font-size:17px;
+    font-size:20px;
 
     background:rgba(248,244,236,.75);
 
@@ -1898,7 +1899,7 @@ CONFIRMACION
             rgba(248,244,236,.45),
             rgba(248,244,236,.45)
         ),
-        url("hero.png");
+        url("F2.png");
 
     background-size:cover;
     background-position:center;
@@ -2036,7 +2037,7 @@ CIERRE FINAL
             rgba(248,244,236,.45),
             rgba(248,244,236,.45)
         ),
-        url("hero.png");
+        url("FI.png");
 
     background-size:cover;
     background-position:center;
@@ -2435,4 +2436,114 @@ CIERRE FINAL
 
     background:var(--vino-claro);
 
+}
+
+
+/*======================================================
+13. FOOTER (PIE DE PÁGINA MÁGICO)
+======================================================*/
+
+.luxury-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 28px 20px;
+
+    /* 🌟 Fondo azul muy oscuro con cristal translúcido */
+    background: rgba(11, 19, 43, 0.85);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    /* Borde dorado sutil en la parte superior */
+    border-top: 1px solid rgba(255, 209, 102, 0.25);
+    position: relative;
+    z-index: 10;
+}
+
+/* Líneas laterales del Footer (Hilos de luz de vela) */
+.luxury-footer .line {
+    width: 80px;
+    height: 1px;
+    /* 🌟 Gradiente dorado que se desvanece a los lados */
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--vela-oro),
+        var(--vela-fuego),
+        transparent
+    );
+    opacity: 0.7;
+}
+
+.luxury-footer p {
+    margin: 0;
+    color: var(--blanco-estelar); /* Texto claro legible */
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+/* Enlaces del Footer (Créditos / Firma) */
+.luxury-footer a {
+    color: var(--vela-oro); /* Tono dorado elegante */
+    font-weight: 700;
+    text-decoration: none;
+    transition: all .3s ease-in-out;
+}
+
+.luxury-footer a:hover {
+    color: var(--vela-brillo); /* Brillo intenso al pasar el cursor */
+    text-shadow: 0 0 10px rgba(255, 209, 102, 0.6);
+}
+
+/* Variante o contenedor secundario del Footer */
+.footer {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    /* 🌟 Fondo oscuro coherente con el resto del castillo */
+    background: rgba(11, 19, 43, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(58, 80, 107, 0.3);
+}
+
+.footer p {
+    margin: 0;
+    color: var(--blanco-estelar);
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+/* Adjust Responsive */
+@media (max-width: 600px) {
+    .luxury-footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .luxury-footer .line {
+        width: 120px; /* Línea horizontal amigable para celulares */
+    }
+}
+
+.seccion-imagen {
+    width: 100%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.seccion-imagen img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 30px;
+    object-fit: cover;
 }
